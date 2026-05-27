@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "bblab",
+  "version": "1.0.0",
+  "description": "Best ball analytics lab. Visual portfolio analysis for Underdog Fantasy.",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "cookies",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "https://*.underdogfantasy.com/*",
+    "https://*.underdogsports.com/*",
+    "https://login.underdogsports.com/*",
+    "https://login.underdogfantasy.com/*",
+    "https://api.underdogfantasy.com/*",
+    "https://stats.underdogfantasy.com/*",
+    "https://assets.underdogfantasy.com/*"
+  ],
+
+  "background": { "service_worker": "background.js" },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.underdogfantasy.com/*",
+        "https://*.underdogsports.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "bblab"
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["app.html", "chart.umd.js", "bbm_final_model.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
